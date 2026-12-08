@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.2.0](https://github.com/Liphium/magic/compare/v4.1.0...v4.2.0) (2026-12-08)
+
+
+### Features
+
+* Keep containers alive during testing ([5a4ba67](https://github.com/Liphium/magic/commit/5a4ba6775727aa4e965481e8155901f789f4804f))
+
 ## [4.1.0](https://github.com/Liphium/magic/compare/v4.0.2...v4.1.0) (2026-09-08)
 
 

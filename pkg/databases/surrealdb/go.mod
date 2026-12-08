@@ -1,11 +1,11 @@
 module github.com/Liphium/magic/pkg/databases/surrealdb
 
-go 1.26.0
+go 1.27
 
 replace github.com/Liphium/magic/v4 => ../../../.
 
 require (
-	github.com/Liphium/magic/v4 v4.1.0
+	github.com/Liphium/magic/v4 v4.2.0
 	github.com/moby/moby/client v0.6.0
 	github.com/surrealdb/surrealdb.go v1.7.0
 )
