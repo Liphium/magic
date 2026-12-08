@@ -14,11 +14,12 @@ import (
 // Supports the following instructions currently:
 // - Clear tables
 // - Drop tables
+// - Reset
 func (pd *PostgresDriver) HandleInstruction(ctx context.Context, c *client.Client, container mconfig.ContainerInformation, instruction mconfig.Instruction) error {
 	switch instruction {
 	case mconfig.InstructionClearTables:
 		return pd.ClearTables(container)
-	case mconfig.InstructionDropTables:
+	case mconfig.InstructionDropTables, mconfig.InstructionReset:
 		return pd.DropTables(container)
 	}
 	return nil

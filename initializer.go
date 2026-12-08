@@ -150,10 +150,18 @@ func prepare(config Config, testProfile string) (*Factory, *mrunner.Runner) {
 		}
 	}
 
-	// Deploy containers (delete containers when it's the test runner)
-	if err := runner.Deploy(isTestRunner); err != nil {
+	// Deploy containers (delete containers for test runs unless keep-alive is enabled, in which case reset them instead)
+	keepTestContainers := isTestRunner && *testKeepAliveFlag
+	if err := runner.Deploy(isTestRunner && !keepTestContainers); err != nil {
 		factory.Unlock()
 		util.Log.Fatalln("Couldn't deploy containers:", err)
+	}
+	if keepTestContainers {
+		util.Log.Println("Resetting test containers...")
+		if err := runner.RunInstruction(mconfig.InstructionReset); err != nil {
+			factory.Unlock()
+			util.Log.Fatalln("Couldn't reset test containers:", err)
+		}
 	}
 	return &factory, runner
 }
