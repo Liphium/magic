@@ -1,6 +1,6 @@
 module scripts-example
 
-go 1.26
+go 1.27
 
 replace github.com/Liphium/magic/v4 => ../../.
 

@@ -1,6 +1,6 @@
 module surrealdb-example
 
-go 1.27.0
+go 1.27
 
 replace github.com/Liphium/magic/v4 => ../../.
 
@@ -8,7 +8,7 @@ replace github.com/Liphium/magic/pkg/databases/surrealdb => ../../pkg/databases/
 
 require (
 	github.com/Liphium/magic/pkg/databases/surrealdb v0.0.0-00010101000000-000000000000
-	github.com/Liphium/magic/v4 v4.1.0
+	github.com/Liphium/magic/v4 v4.2.0
 	github.com/gofiber/fiber/v2 v2.52.15
 	github.com/stretchr/testify v1.12.1
 	github.com/surrealdb/surrealdb.go v1.7.0
