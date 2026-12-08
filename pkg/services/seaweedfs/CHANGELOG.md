@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/Liphium/magic/compare/pkg/services/seaweedfs/v1.0.1...pkg/services/seaweedfs/v1.1.0) (2026-12-08)
+
+
+### Features
+
+* Keep containers alive during testing ([5a4ba67](https://github.com/Liphium/magic/commit/5a4ba6775727aa4e965481e8155901f789f4804f))
+
 ## [1.0.1](https://github.com/Liphium/magic/compare/pkg/services/seaweedfs/v1.0.0...pkg/services/seaweedfs/v1.0.1) (2026-08-16)
 
 
