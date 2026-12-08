@@ -1,0 +1,15 @@
+{
+	"module-prefix": "github.com/Liphium/magic",
+	"dependency-tree": [
+		[
+			{ "path": ".", "version": "v4" }
+		],
+		[
+			{ "path": "pkg/databases/postgres", "version": "v1" },
+			{ "path": "pkg/databases/postgres-legacy", "version": "v1" },
+			{ "path": "pkg/databases/redis", "version": "v1" },
+			{ "path": "pkg/databases/surrealdb", "version": "v1" },
+			{ "path": "pkg/services/seaweedfs", "version": "v1" }
+		]
+	]
+}
