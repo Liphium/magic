@@ -12,10 +12,10 @@ import (
 
 // Handles instructions for SeaweedFS.
 //
-// This will only handle the clear files instruction.
+// Supports clear files and reset instructions.
 func (sd *SeaweedFSDriver) HandleInstruction(ctx context.Context, c *client.Client, container mconfig.ContainerInformation, instruction mconfig.Instruction) error {
 	switch instruction {
-	case mconfig.InstructionClearFiles:
+	case mconfig.InstructionClearFiles, mconfig.InstructionReset:
 		return sd.clearFiles(container)
 	}
 	return nil
@@ -37,5 +37,6 @@ func (sd *SeaweedFSDriver) clearFiles(container mconfig.ContainerInformation) er
 		}
 	}
 
-	return nil
+	// Re-create the buckets
+	return sd.createBuckets(context.Background(), client)
 }

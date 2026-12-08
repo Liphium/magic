@@ -83,12 +83,16 @@ func (sd *SeaweedFSDriver) Initialize(ctx context.Context, c *client.Client, con
 	}
 
 	// Try to create all of the buckets if they are not there yet
+	return sd.createBuckets(ctx, client)
+}
+
+func (sd *SeaweedFSDriver) createBuckets(ctx context.Context, client *s3.Client) error {
 	for _, bucket := range sd.Buckets {
-		_, err = client.HeadBucket(context.Background(), &s3.HeadBucketInput{
+		_, err := client.HeadBucket(ctx, &s3.HeadBucketInput{
 			Bucket: aws.String(bucket),
 		})
 		if err != nil {
-			_, makeErr := client.CreateBucket(context.Background(), &s3.CreateBucketInput{
+			_, makeErr := client.CreateBucket(ctx, &s3.CreateBucketInput{
 				Bucket: aws.String(bucket),
 			})
 			if makeErr != nil {

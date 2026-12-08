@@ -12,11 +12,12 @@ import (
 // Handles the instructions for SurrealDB. Supports the following instructions currently:
 // - Clear tables
 // - Drop tables
+// - Reset
 func (sd *SurrealDriver) HandleInstruction(ctx context.Context, c *client.Client, container mconfig.ContainerInformation, instruction mconfig.Instruction) error {
 	switch instruction {
 	case mconfig.InstructionClearTables:
 		return sd.ClearTables(ctx, container)
-	case mconfig.InstructionDropTables:
+	case mconfig.InstructionDropTables, mconfig.InstructionReset:
 		return sd.DropTables(ctx, container)
 	}
 	return nil

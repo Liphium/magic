@@ -21,6 +21,9 @@ const (
 
 	// InstructionClearFiles clears only file/object storage on a service (e.g. S3-accessible buckets), leaving databases and caches untouched.
 	InstructionClearFiles Instruction = "files:clear"
+
+	// InstructionReset resets a service to a clean initial state (e.g. dropping tables, flushing caches, clearing files) without recreating the container.
+	InstructionReset Instruction = "service:reset"
 )
 
 // A service driver is a manager for containers running a particular service image.

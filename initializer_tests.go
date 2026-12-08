@@ -1,6 +1,7 @@
 package magic
 
 import (
+	"flag"
 	"os"
 	"testing"
 	"time"
@@ -9,8 +10,11 @@ import (
 	"github.com/Liphium/magic/v4/util"
 )
 
-var startSignalChan = make(chan struct{})
-var magicTestRunner *mrunner.Runner = nil
+var (
+	startSignalChan   = make(chan struct{})
+	magicTestRunner   *mrunner.Runner
+	testKeepAliveFlag = flag.Bool("m-keep-alive", true, "Keep test containers alive between runs and reset their state instead of recreating them.")
+)
 
 // Call this function in any TestMain function if you want some tests to rely on your actual app or database.
 //
@@ -23,6 +27,9 @@ var magicTestRunner *mrunner.Runner = nil
 //
 // The handler will be called once everything is ready.
 func PrepareTesting(t *testing.M, config Config) {
+	if !flag.Parsed() {
+		flag.Parse()
+	}
 
 	// Start all the containers using Magic
 	factory, runner := prepare(config, "default") // TODO: Make the profile definable and make parallel tests possible
@@ -40,11 +47,13 @@ func PrepareTesting(t *testing.M, config Config) {
 	}
 	util.Log.Println("Setup finished.")
 
-	// Stop all containers and unlock once testing is done
+	// Stop all containers (unless keep-alive is enabled) and unlock once testing is done
 	defer func() {
 		recover()
 		factory.Unlock()
-		runner.StopContainers()
+		if !*testKeepAliveFlag {
+			runner.StopContainers()
+		}
 	}()
 
 	// Start the app
