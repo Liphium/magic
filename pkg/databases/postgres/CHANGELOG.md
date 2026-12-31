@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/Liphium/magic/compare/pkg/databases/postgres/v1.2.0...pkg/databases/postgres/v1.3.0) (2026-12-31)
+
+
+### Features
+
+* **postgres:** add PostgreSQL 19 support ([#60](https://github.com/Liphium/magic/issues/60)) ([f2c16b4](https://github.com/Liphium/magic/commit/f2c16b44e44a0d6709f45ddb1ffa982d55d54b49))
+
 ## [1.2.0](https://github.com/Liphium/magic/compare/pkg/databases/postgres/v1.1.1...pkg/databases/postgres/v1.2.0) (2026-12-08)
 
 
