@@ -41,12 +41,12 @@ func init() {
 
 // Create a new PostgreSQL service driver.
 //
-// It currently supports PostgreSQL 18.
+// It currently supports PostgreSQL 18 and 19.
 func NewDriver(image string) *PostgresDriver {
 	imageVersion := strings.Split(image, ":")[1]
 
 	// Supported (confirmed and tested) major versions for this Postgres driver
-	var supportedPostgresVersions = []int{18}
+	var supportedPostgresVersions = []int{18, 19}
 
 	// Do a quick check to make sure the image version is actually supported
 	supported := false
