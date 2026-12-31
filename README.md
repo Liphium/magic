@@ -18,7 +18,7 @@ Magic only officially supports a limited list of services, but you can easily in
 
 ### Supported databases
 
-- [PostgreSQL](https://liphium.dev/magic/databases/postgresql/) v18
+- [PostgreSQL](https://liphium.dev/magic/databases/postgresql/) v18-19
 - [Redis](https://liphium.dev/magic/databases/redis/) v7-8
 - [SurrealDB](https://liphium.dev/magic/databases/surrealdb/) v3
 
